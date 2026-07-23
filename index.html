@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin's AI Field Guide — Practitioners, Educators & Voices Worth Following</title>
+<meta name="description" content="A curated directory of AI practitioners, influencers, educators, podcasts, and newsletters — hand-picked by Kevin Norvell to help you stay current on AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07080f;
+    --bg-soft: #0d0f1a;
+    --card: rgba(255, 255, 255, 0.035);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-hover: rgba(255, 255, 255, 0.07);
+    --text: #eef0f8;
+    --text-dim: #9aa1b8;
+    --text-faint: #6b7288;
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --magenta: #f472b6;
+    --lime: #a3e635;
+    --amber: #fbbf24;
+    --grad: linear-gradient(100deg, #22d3ee, #a78bfa 45%, #f472b6);
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(167, 139, 250, 0.4); }
+
+  /* ---------- Animated background ---------- */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: -2; overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 45% at 15% -5%, rgba(34, 211, 238, 0.13), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 85% 5%, rgba(167, 139, 250, 0.14), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 110%, rgba(244, 114, 182, 0.08), transparent 60%),
+      var(--bg);
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 85%);
+  }
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.35;
+    z-index: -1; pointer-events: none; animation: drift 24s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 420px; height: 420px; top: -140px; left: -100px; background: rgba(34, 211, 238, 0.25); }
+  .orb-2 { width: 380px; height: 380px; top: 5%; right: -120px; background: rgba(167, 139, 250, 0.25); animation-delay: -8s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, 50px) scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: rgba(7, 8, 15, 0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 14px 24px; max-width: 1200px; margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.05rem;
+    text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 10px;
+    white-space: nowrap;
+  }
+  .logo-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--grad);
+    display: grid; place-items: center; font-size: 0.85rem; color: #07080f; font-weight: 800;
+    box-shadow: 0 0 18px rgba(167, 139, 250, 0.45);
+  }
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--text-dim); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px; transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  header { padding: 88px 0 48px; text-align: center; position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--cyan);
+    border: 1px solid rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.06);
+    padding: 7px 16px; border-radius: 999px; margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan); animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  h1 {
+    font-family: 'Sora', sans-serif; font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.08; letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  h1 .grad {
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    color: var(--text-dim); font-size: clamp(1rem, 2vw, 1.15rem);
+    max-width: 680px; margin: 20px auto 0;
+  }
+  .subtitle strong { color: var(--text); font-weight: 600; }
+  .stats {
+    display: flex; justify-content: center; gap: clamp(20px, 5vw, 56px);
+    margin-top: 44px; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2rem;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-faint);
+  }
+
+  /* ---------- Controls ---------- */
+  .controls {
+    position: sticky; top: 61px; z-index: 40;
+    background: rgba(7, 8, 15, 0.85);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    padding: 16px 0; margin-top: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .controls-inner { display: flex; flex-direction: column; gap: 14px; }
+  .search-box { position: relative; max-width: 560px; margin: 0 auto; width: 100%; }
+  .search-box svg {
+    position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; stroke: var(--text-faint);
+  }
+  #search {
+    width: 100%; padding: 13px 20px 13px 48px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px; color: var(--text); font-family: 'Inter', sans-serif;
+    font-size: 0.95rem; outline: none; transition: all 0.25s;
+  }
+  #search::placeholder { color: var(--text-faint); }
+  #search:focus {
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+    background: rgba(255,255,255,0.07);
+  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .filter-btn {
+    font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500;
+    padding: 7px 16px; border-radius: 999px; cursor: pointer;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-dim); transition: all 0.2s;
+  }
+  .filter-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+  .filter-btn.active {
+    background: var(--grad); color: #07080f; font-weight: 600; border-color: transparent;
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.35);
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0 8px; scroll-margin-top: 140px; }
+  .section-head { margin-bottom: 28px; }
+  .section-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-kicker::after { content: ''; height: 1px; flex: 0 0 48px; background: currentColor; opacity: 0.5; }
+  h2 {
+    font-family: 'Sora', sans-serif; font-weight: 700;
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing: -0.01em;
+  }
+  .section-desc { color: var(--text-dim); max-width: 720px; margin-top: 8px; font-size: 0.95rem; }
+  .k-cyan { color: var(--cyan); } .k-violet { color: var(--violet); }
+  .k-magenta { color: var(--magenta); } .k-lime { color: var(--lime); } .k-amber { color: var(--amber); }
+
+  /* ---------- Cards ---------- */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 24px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent, var(--grad)); opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .card:hover {
+    transform: translateY(-4px); background: var(--card-hover);
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  }
+  .card:hover::before { opacity: 1; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
+    display: grid; place-items: center;
+    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; color: #07080f;
+  }
+  .card-title-wrap { flex: 1; min-width: 0; }
+  .card h3 { font-family: 'Sora', sans-serif; font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; }
+  .handle {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-faint);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;
+  }
+  .card p { color: var(--text-dim); font-size: 0.885rem; flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.04em;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+    color: var(--text-dim);
+  }
+  .card-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.83rem; font-weight: 600; text-decoration: none;
+    color: var(--cyan); margin-top: 4px; width: fit-content;
+    transition: gap 0.2s;
+  }
+  .card-link:hover { gap: 11px; }
+  .card-link .arrow { transition: transform 0.2s; }
+  .plat-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px; flex-shrink: 0;
+    font-weight: 600;
+  }
+  .b-tiktok { background: rgba(34, 211, 238, 0.1); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.25); }
+  .b-linkedin { background: rgba(167, 139, 250, 0.1); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.25); }
+  .b-podcast { background: rgba(244, 114, 182, 0.1); color: var(--magenta); border: 1px solid rgba(244, 114, 182, 0.25); }
+  .b-newsletter { background: rgba(163, 230, 53, 0.1); color: var(--lime); border: 1px solid rgba(163, 230, 53, 0.25); }
+  .b-training { background: rgba(251, 191, 36, 0.1); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.25); }
+
+  .training-meta {
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 14px;
+    font-size: 0.8rem; color: var(--text-dim);
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  }
+  .training-meta dt {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-faint); align-self: center;
+  }
+  .training-meta dd { margin: 0; }
+
+  .empty-state {
+    display: none; text-align: center; padding: 80px 24px; color: var(--text-dim);
+  }
+  .empty-state .big { font-size: 2.4rem; margin-bottom: 12px; }
+  .hidden { display: none !important; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 88px; border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 24px 48px; text-align: center; color: var(--text-faint); font-size: 0.85rem;
+  }
+  footer .foot-title { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--text-dim); margin-bottom: 8px; }
+  footer a { color: var(--cyan); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="logo-mark">◢</span>Kevin's AI Field Guide</a>
+    <div class="nav-links">
+      <a href="#tiktok">TikTok</a>
+      <a href="#linkedin">LinkedIn</a>
+      <a href="#podcasts">Podcasts</a>
+      <a href="#newsletters">Newsletters</a>
+      <a href="#training">Training</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="wrap">
+  <div class="eyebrow"><span class="dot"></span>Curated by Kevin Norvell · Updated July 2026</div>
+  <h1>The people worth<br>following in <span class="grad">AI</span></h1>
+  <p class="subtitle">A free, hand-curated field guide to the <strong>AI practitioners, educators, and voices</strong> I learn from every day — short-form creators, LinkedIn thinkers, podcasts, newsletters, and free training. Whether you learn by scrolling, reading, or listening, there's a signal here for you.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="stat-creators">30</div><div class="stat-label">TikTok Creators</div></div>
+    <div class="stat"><div class="stat-num" id="stat-linkedin">10</div><div class="stat-label">LinkedIn Voices</div></div>
+    <div class="stat"><div class="stat-num" id="stat-audio">4</div><div class="stat-label">Podcasts</div></div>
+    <div class="stat"><div class="stat-num" id="stat-reads">4</div><div class="stat-label">Newsletters</div></div>
+    <div class="stat"><div class="stat-num" id="stat-training">3</div><div class="stat-label">Free Courses</div></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap controls-inner">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Search by name, topic, or focus — e.g. “agents”, “marketing”, “no-code”…" autocomplete="off">
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="tiktok">TikTok</button>
+      <button class="filter-btn" data-filter="linkedin">LinkedIn</button>
+      <button class="filter-btn" data-filter="podcast">Podcasts</button>
+      <button class="filter-btn" data-filter="newsletter">Newsletters</button>
+      <button class="filter-btn" data-filter="training">Training</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="tiktok">
+    <div class="section-head">
+      <div class="section-kicker k-cyan">01 · Short-Form Video</div>
+      <h2>AI Creators on TikTok</h2>
+      <p class="section-desc">Daily doses of AI news, tool demos, prompts, and workflows — in under three minutes. These are the creators who make the fast-moving AI world scannable.</p>
+    </div>
+    <div class="grid" id="grid-tiktok"></div>
+  </section>
+
+  <section id="linkedin">
+    <div class="section-head">
+      <div class="section-kicker k-violet">02 · Professional Insight</div>
+      <h2>AI Voices on LinkedIn</h2>
+      <p class="section-desc">Researchers, operators, and educators sharing longer-form thinking on where AI is headed and what it means for your work.</p>
+    </div>
+    <div class="grid" id="grid-linkedin"></div>
+  </section>
+
+  <section id="podcasts">
+    <div class="section-head">
+      <div class="section-kicker k-magenta">03 · Audio Learning</div>
+      <h2>AI Podcasts</h2>
+      <p class="section-desc">For the commute, the gym, or the walk — shows that go deeper on the news, the economics, and the future of AI.</p>
+    </div>
+    <div class="grid" id="grid-podcasts"></div>
+  </section>
+
+  <section id="newsletters">
+    <div class="section-head">
+      <div class="section-kicker k-lime">04 · In Your Inbox</div>
+      <h2>Substacks &amp; Newsletters</h2>
+      <p class="section-desc">Written analysis worth the subscription — practical, research-grounded, and refreshingly hype-free.</p>
+    </div>
+    <div class="grid" id="grid-newsletters"></div>
+  </section>
+
+  <section id="training">
+    <div class="section-head">
+      <div class="section-kicker k-amber">05 · Level Up</div>
+      <h2>Free AI Training</h2>
+      <p class="section-desc">Structured, free courses from the labs themselves — the fastest way to go from casual user to confident practitioner.</p>
+    </div>
+    <div class="grid" id="grid-training"></div>
+  </section>
+
+  <div class="empty-state" id="empty">
+    <div class="big">🔍</div>
+    <p>No matches found. Try a different search term or clear the filters.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="foot-title">Kevin's AI Field Guide</div>
+  <p>A free resource guide by Kevin Norvell. Descriptions reflect each creator's public focus and are provided for discovery purposes.<br>
+  Follow the creators directly — they're the ones doing the work. Know someone who belongs on this list? Reach out.</p>
+</footer>
+
+<script>
+const DATA = [
+  // ==================== TIKTOK ====================
+  { cat: "tiktok", name: "Nate B Jones", handle: "@nate.b.jones", url: "https://www.tiktok.com/@nate.b.jones",
+    tags: ["AI Strategy", "News", "Future of Work"],
+    desc: "A seasoned product leader with deep experience at companies like Amazon, Nate is a clear-eyed guide through the AI landscape — daily news, strategy insights, and implementation advice that cuts through hype with grounded, practical analysis." },
+  { cat: "tiktok", name: "Sabrina Ramonov", handle: "@sabrina_ramonov", url: "https://www.tiktok.com/@sabrina_ramonov",
+    tags: ["Prompts", "Automation", "Productivity"],
+    desc: "A Forbes 30 Under 30 entrepreneur who sold an AI startup for over $10M, Sabrina teaches practical AI applications — prompts, automations, and tools (especially ChatGPT and Claude) for productivity, content creation, and making money." },
+  { cat: "tiktok", name: "Will Francis", handle: "@willfrancis24", url: "https://www.tiktok.com/@willfrancis24",
+    tags: ["Marketing", "Workflows", "Content"],
+    desc: "A digital marketing and AI specialist who combines AI tools with marketing strategy — prompts, workflows, and efficiency tips for creators, marketers, and professionals integrating AI into their digital and social media efforts." },
+  { cat: "tiktok", name: "The AI Consulting Lab", handle: "@theaiconsultinglab", url: "https://www.tiktok.com/@theaiconsultinglab",
+    tags: ["Business", "Automation", "Consulting"],
+    desc: "Focused on helping businesses implement AI and automation for greater efficiency — practical courses, solutions, and advice on real-world applications that deliver tangible results with reduced effort." },
+  { cat: "tiktok", name: "Matt Paige", handle: "@mattpaige68", url: "https://www.tiktok.com/@mattpaige68",
+    tags: ["Beginner-Friendly", "Prompts", "Experiments"],
+    desc: "An AI educator (VP of Strategy at HatchWorks AI and podcast host) who targets non-technical users — tips, prompts, tools, and experiments for people who feel behind on AI and want straightforward ways to catch up and start building." },
+  { cat: "tiktok", name: "Matt Farmer", handle: "@mattfarmerai", url: "https://www.tiktok.com/@mattfarmerai",
+    tags: ["AI Tools", "Trends", "Education"],
+    desc: "A prominent AI educator who breaks down complex AI tools, strategies, and trends into accessible content — clear, up-to-date guidance for learners and professionals leveraging AI in their work and daily lives." },
+  { cat: "tiktok", name: "Roberto Nickson", handle: "@rpn", url: "https://www.tiktok.com/@rpn",
+    tags: ["Emerging Tech", "Creative AI", "Future of Work"],
+    desc: "A tech entrepreneur, designer, and founder of Eluna AI who keeps audiences ahead of emerging technologies, AI breakthroughs, and creative applications — forward-thinking perspectives on the future of tech, work, and content creation." },
+  { cat: "tiktok", name: "TJ Robertson", handle: "@tjrobertson52", url: "https://www.tiktok.com/@tjrobertson52",
+    tags: ["AI SEO", "Search", "Digital Marketing"],
+    desc: "Runs an AI SEO agency and shares practical strategies for the era of AI-powered search — drawing on 17+ years in digital marketing to help businesses rank and get recommended by AI tools as search behavior evolves." },
+  { cat: "tiktok", name: "Justin Fineberg", handle: "@justinfineberg", url: "https://www.tiktok.com/@justinfineberg",
+    tags: ["AI Agents", "Business Automation", "SaaS"],
+    desc: "CEO of Cassidy.ai, Justin creates content about building and deploying AI agents for business automation — real-world insights on adoption, workflows, and scaling for teams implementing AI without deep technical expertise." },
+  { cat: "tiktok", name: "Adam Stewart", handle: "@adamstewartmarketing", url: "https://www.tiktok.com/@adamstewartmarketing",
+    tags: ["Marketing", "Automation", "Tutorials"],
+    desc: "An AI and marketing specialist obsessed with automation — actionable tutorials on implementing tools from OpenAI, Anthropic, Zapier, and others for ads, content, and operations that drive efficiency and growth." },
+  { cat: "tiktok", name: "Thaddeus", handle: "@thaddeusai", url: "https://www.tiktok.com/@thaddeusai",
+    tags: ["Workflows", "Small Business", "Agents"],
+    desc: "A former data scientist who simplifies AI workflows and automations for small businesses and teams — practical builds, agents, and guides that help non-technical users go from experimentation to scalable, team-wide implementation." },
+  { cat: "tiktok", name: "Gianluca Mauro", handle: "@gianluca.mauro", url: "https://www.tiktok.com/@gianluca.mauro",
+    tags: ["Deep Dives", "Strategy", "Education"],
+    desc: "An AI educator and consultant known for in-depth tutorials on advanced AI topics, tools, and business applications — practical implementation and strategy for professionals who want to go deeper than basic prompts." },
+  { cat: "tiktok", name: "Riley Brown", handle: "@rileybrown.ai", url: "https://www.tiktok.com/@rileybrown.ai",
+    tags: ["Vibe Coding", "AI Agents", "App Building"],
+    desc: "Focused on AI agents, vibe coding, and building apps with AI — tutorials and experiments that help creators and founders learn to create and deploy real applications quickly." },
+  { cat: "tiktok", name: "Kyle Balmer", handle: "@iamkylebalmer", url: "https://www.tiktok.com/@iamkylebalmer",
+    tags: ["News", "Entrepreneurship", "No-Code"],
+    desc: "An AI educator, entrepreneur, and author sharing news, entrepreneurship insights, readiness courses, and no-code strategies — making AI accessible for business growth and personal development." },
+  { cat: "tiktok", name: "Brand Nat", handle: "@brandnat", url: "https://www.tiktok.com/@brandnat",
+    tags: ["Automation", "Agents", "Business Tools"],
+    desc: "High-energy content on AI automation, agents, and tech tools for business owners — partnering with major AI companies and sharing practical implementations that help 800K+ followers streamline operations and stay ahead." },
+  { cat: "tiktok", name: "Think With V", handle: "@thinkwithv", url: "https://www.tiktok.com/@thinkwithv",
+    tags: ["AI Literacy", "Critical Thinking", "Future of Work"],
+    desc: "Vanessa focuses on AI literacy, discernment, and cutting through information overload — thoughtful discussions on the future of work, implementation challenges, and balanced AI usage for those seeking understanding over hype." },
+  { cat: "tiktok", name: "Agentic Amit", handle: "@agenticamit", url: "https://www.tiktok.com/@agenticamit",
+    tags: ["AI Agents", "Prompting", "Engineering"],
+    desc: "Specializes in AI agents, agentic workflows, advanced prompting, and building trustworthy systems — technical-yet-accessible education for developers and builders working on more autonomous AI solutions." },
+  { cat: "tiktok", name: "Braydon Carter", handle: "@carter.braydon", url: "https://www.tiktok.com/@carter.braydon",
+    tags: ["Beginner-Friendly", "AI Tools", "Small Business"],
+    desc: "Beginner-friendly AI tool recommendations and strategies focused on saving time, growing businesses, and practical daily applications — content that resonates with real people and small business owners." },
+  { cat: "tiktok", name: "Minisha Goel", handle: "@minishagoel_ai", url: "https://www.tiktok.com/@minishagoel_ai",
+    tags: ["Training", "Enterprise", "Women in AI"],
+    desc: "Founder of MindShift AI, former consultant, and TEDx speaker who empowers non-technical professionals — with a focus on women and enterprises — through accessible training that helps everyday users and teams integrate generative AI." },
+  { cat: "tiktok", name: "Rourke Heath", handle: "@rourke.heath", url: "https://www.tiktok.com/@rourke.heath",
+    tags: ["Productivity", "AI Tools", "Business"],
+    desc: "Practical AI insights, tools, and applications tailored for business and productivity — clear, actionable advice that helps viewers implement AI in real-world scenarios." },
+  { cat: "tiktok", name: "Fawzi Ammache", handle: "@fawziammache", url: "https://www.tiktok.com/@fawziammache",
+    tags: ["Explainers", "Design", "Plain Language"],
+    desc: "An AI product designer and founder of the Year One newsletter, Fawzi translates AI concepts, tools, and news into plain language — calm, beautifully designed explainers that non-technical professionals appreciate for clarity without dumbing things down." },
+  { cat: "tiktok", name: "Victor C (AI Savvy)", handle: "@aisavvy", url: "https://www.tiktok.com/@aisavvy",
+    tags: ["Tool Demos", "New Models", "Tutorials"],
+    desc: "Named to Edelman's Top 50 AI Creators, Victor demos the newest AI tools and models the moment they drop — hands-on tutorials and discoveries that help 100K+ followers keep pace with what's actually possible right now." },
+  { cat: "tiktok", name: "Tiff (TechTiff)", handle: "@techtiff", url: "https://www.tiktok.com/@techtiff",
+    tags: ["Creator Systems", "Automation", "Workflows"],
+    desc: "Tiffany Kyazze is an AI strategist and systems designer teaching creators to work less and earn more with AI — from cloning yourself for content to automating Notion and podcasts. Founder of AI Flow Club and writer of The AI Creator Drop." },
+  { cat: "tiktok", name: "Digital Samaritan", handle: "@digitalsamaritan", url: "https://www.tiktok.com/@digitalsamaritan",
+    tags: ["AI Tools", "Marketing", "Career Skills"],
+    desc: "The self-styled \"Chief AI Officer\" — an engineer turned creator sharing AI tools, clever workflows, and marketing automation hacks, plus a free AI tool directory. A go-to for \"things you didn't know AI could do\" discoveries." },
+  { cat: "tiktok", name: "PracticalyAI", handle: "@practicalyai", url: "https://www.tiktok.com/@practicalyai",
+    tags: ["Practical Tips", "Hidden Features", "Everyday AI"],
+    desc: "Dedicated to things you didn't know you could actually do with AI — bite-sized demonstrations of non-obvious, genuinely useful applications that make AI knowledge accessible and immediately actionable for 100K+ followers." },
+  { cat: "tiktok", name: "AI For Real Life", handle: "@ai.for.real.life", url: "https://www.tiktok.com/@ai.for.real.life",
+    tags: ["AI Video", "Creative Trends", "Tutorials"],
+    desc: "Teaches everyday users to use AI like a pro — hands-on walkthroughs of trending AI video, image, and content-creation techniques, breaking down exactly which tools power the effects taking over your feed." },
+  { cat: "tiktok", name: "Jonathan Acuña", handle: "@imjonathanacuna", url: "https://www.tiktok.com/@imjonathanacuna",
+    tags: ["App Building", "AI Agents", "No-Code"],
+    desc: "Known as \"Doctor AI,\" Jonathan teaches people to build AI apps and agents without code — Claude-heavy tutorials, build-an-app workshops, and agent challenges for entrepreneurs who want to turn AI skills into income." },
+  { cat: "tiktok", name: "Matt Wolfe", handle: "@mattrwolfe", url: "https://www.tiktok.com/@mattrwolfe",
+    tags: ["AI News", "Tool Curation", "Reviews"],
+    desc: "Founder of FutureTools.io and one of the most-followed AI news curators anywhere — weekly roundups, tool reviews, and breakdowns of the latest releases that make him a one-stop shop for staying current." },
+  { cat: "tiktok", name: "Maven", handle: "@maven_hq", url: "https://www.tiktok.com/@maven_hq",
+    tags: ["Courses", "Expert Instructors", "Upskilling"],
+    desc: "The cohort-based learning platform behind many of the best live AI courses — clips, free lectures, and insights from industry experts teaching agentic AI, AI evals, building with LLMs, and more." },
+  { cat: "tiktok", name: "It's Better With AI", handle: "@itsbetterwithai", url: "https://www.tiktok.com/@itsbetterwithai",
+    tags: ["Creative AI", "Viral Trends", "Superpowers"],
+    desc: "Helping you turn AI into your secret superpower — creative, accessible tutorials on viral AI video effects, useful new apps, and no-code builds from a creator who's worked with Google, OpenAI, and Microsoft." },
+
+  // ==================== LINKEDIN ====================
+  { cat: "linkedin", name: "Ethan Mollick", handle: "linkedin.com/in/emollick", url: "https://www.linkedin.com/in/emollick",
+    tags: ["Research", "Co-Intelligence", "Wharton"],
+    desc: "Associate Professor at The Wharton School and author of Co-Intelligence — one of the most trusted voices in AI, translating rigorous research into practical guidance on how AI actually changes work, education, and organizations." },
+  { cat: "linkedin", name: "Allie K. Miller", handle: "linkedin.com/in/alliekmiller", url: "https://www.linkedin.com/in/alliekmiller",
+    tags: ["AI Business", "Leadership", "Strategy"],
+    desc: "The #1 most-followed voice in AI business with 2M+ followers — a former Amazon and IBM AI leader sharing sharp, executive-level takes on AI strategy, adoption, and what leaders need to know next." },
+  { cat: "linkedin", name: "Ruben Hassid", handle: "Ruben Hassid on LinkedIn", url: "https://www.linkedin.com/in/ruben-hassid",
+    tags: ["Simple Steps", "Prompting", "Growth"],
+    desc: "Breaks AI down into simple, repeatable steps so you can stay ahead — known for viral, highly visual posts that turn complex AI capabilities into things you can try in the next five minutes." },
+  { cat: "linkedin", name: "Axelle Malek", handle: "Axelle Malek on LinkedIn", url: "https://www.linkedin.com/search/results/all/?keywords=Axelle%20Malek%20AI",
+    tags: ["Daily Updates", "AI News", "Tools"],
+    desc: "Shares daily AI updates so you never miss what matters — a reliable filter on the firehose of AI news, tools, and releases, curated for busy professionals." },
+  { cat: "linkedin", name: "Charlie Hills", handle: "Charlie Hills on LinkedIn", url: "https://www.linkedin.com/search/results/all/?keywords=Charlie%20Hills%20AI",
+    tags: ["Content Strategy", "Conversion", "Marketing"],
+    desc: "Shows how AI boosts content strategy and drives better conversions — practical frameworks for marketers who want AI to improve results, not just save time." },
+  { cat: "linkedin", name: "Rowan Cheung", handle: "linkedin.com/in/rowancheung", url: "https://www.linkedin.com/in/rowancheung",
+    tags: ["The Rundown", "AI News", "Tools"],
+    desc: "Founder of The Rundown AI, one of the largest AI newsletters in the world — daily coverage of the newest AI developments and tools, distilled into what actually matters for your work." },
+  { cat: "linkedin", name: "Lior Alexander", handle: "Lior Alexander on LinkedIn", url: "https://www.linkedin.com/search/results/all/?keywords=Lior%20Alexander%20AI",
+    tags: ["AI Research", "Insights", "Papers"],
+    desc: "Covers the latest AI research with easy-to-digest insights — a bridge between cutting-edge papers and practitioners who want to understand where the field is genuinely heading." },
+  { cat: "linkedin", name: "Manthan Patel", handle: "Manthan Patel on LinkedIn", url: "https://www.linkedin.com/search/results/all/?keywords=Manthan%20Patel%20AI%20agents",
+    tags: ["AI Agents", "Lead Gen", "Playbooks"],
+    desc: "Teaches AI agents and lead generation — tactical, step-by-step playbooks for using automation and agents to grow pipeline and revenue." },
+  { cat: "linkedin", name: "Adam Biddlecombe", handle: "Adam Biddlecombe on LinkedIn", url: "https://www.linkedin.com/search/results/all/?keywords=Adam%20Biddlecombe%20AI",
+    tags: ["Entrepreneurship", "AI + Media", "Growth"],
+    desc: "Helps entrepreneurs grow by combining AI and media for maximum impact — strategies at the intersection of content, distribution, and AI leverage." },
+  { cat: "linkedin", name: "Alex Wang", handle: "Alex Wang on LinkedIn", url: "https://www.linkedin.com/search/results/all/?keywords=Alex%20Wang%20AI%20data%20science",
+    tags: ["Learning Journey", "Data Science", "Beginner-Friendly"],
+    desc: "Shares her learning journey into AI and data science — relatable, honest documentation of skill-building that makes the path into technical AI feel achievable for anyone starting out." },
+
+  // ==================== PODCASTS ====================
+  { cat: "podcast", name: "The AI Daily Brief", handle: "Daily · ~20 min episodes", url: "https://www.youtube.com/@AIDailyBrief",
+    tags: ["Daily News", "Analysis", "Concise"],
+    desc: "Daily episodes that help you understand the most important news in AI — Nathaniel Whittemore's fast, thoughtful analysis is the single most efficient way to stay on top of the field." },
+  { cat: "podcast", name: "The All-In Podcast", handle: "Weekly · Long-form", url: "https://www.allin.com",
+    tags: ["Tech & Economics", "Panel", "Big Picture"],
+    desc: "Industry veterans Chamath Palihapitiya, Jason Calacanis, David Sacks, and David Friedberg cover all things economic, tech, political, social — and poker. Where AI meets markets and policy." },
+  { cat: "podcast", name: "Moonshots with Peter Diamandis", handle: "Weekly · Interviews", url: "https://www.diamandis.com/podcast",
+    tags: ["Future Tech", "Exponentials", "Interviews"],
+    desc: "Tracking the future of technology and how it impacts humanity — long-form conversations with founders and scientists building the exponential future, AI chief among them." },
+  { cat: "podcast", name: "The Limitless Podcast", handle: "Frontier tech & AI", url: "https://open.spotify.com/search/The%20Limitless%20Podcast",
+    tags: ["Frontiers", "Technology", "Exploration"],
+    desc: "Exploring the frontiers of technology and AI — conversations that push past today's tools into what's coming next." },
+
+  // ==================== NEWSLETTERS ====================
+  { cat: "newsletter", name: "Nate's Newsletter", handle: "natesnewsletter.substack.com", url: "https://natesnewsletter.substack.com",
+    tags: ["AI Strategy", "Building with AI", "Future of Work"],
+    desc: "Nate B Jones writes about AI strategy (how to think about AI in your business and career), building with AI (practical workflows, code examples, and tool breakdowns), and the future of work — what AI means for skills, jobs, and leadership." },
+  { cat: "newsletter", name: "One Useful Thing", handle: "substack.com/@oneusefulthing", url: "https://substack.com/@oneusefulthing",
+    tags: ["Research-Based", "Implications", "Ethan Mollick"],
+    desc: "Prof. Ethan Mollick's research-based view on the implications of AI. He writes every post himself, only asking AI for feedback after completing a draft — and it shows in the depth and honesty of the analysis." },
+  { cat: "newsletter", name: "Peter Yang", handle: "substack.com/@petergyang", url: "https://substack.com/@petergyang",
+    tags: ["Tutorials", "Interviews", "For Busy People"],
+    desc: "Extremely practical AI tutorials and interviews for busy people — Peter's Creator Economy newsletter delivers workflows and how-tos you can apply the same day you read them." },
+  { cat: "newsletter", name: "Ruben Hassid", handle: "ruben.substack.com", url: "https://ruben.substack.com",
+    tags: ["AI Insights", "Practical", "Growth"],
+    desc: "Ruben's Substack covering AI insights and practical applications — the longer-form companion to his LinkedIn presence, with deeper dives on staying ahead with AI." },
+
+  // ==================== TRAINING ====================
+  { cat: "training", name: "Anthropic Academy: AI Fluency", handle: "anthropic.skilljar.com", url: "https://anthropic.skilljar.com",
+    tags: ["Free Certificate", "~1 Hour", "Mental Models"],
+    meta: { Platform: "Anthropic Skilljar", Length: "~1 hour · 14 lectures", Certificate: "Yes — free" },
+    desc: "Framework & Foundations — the best short course for building a proper mental model of working with AI. Ideal for anyone who wants to move past trial-and-error prompting." },
+  { cat: "training", name: "OpenAI Academy", handle: "academy.openai.com", url: "https://academy.openai.com",
+    tags: ["Self-Paced", "11 Modules", "Hands-On"],
+    meta: { Platform: "OpenAI", Length: "11 on-demand modules, self-paced", Certificate: "Certifications rolling out" },
+    desc: "Get hands-on with ChatGPT's full feature set through self-paced, on-demand modules — the definitive way to learn the platform directly from the source." },
+  { cat: "training", name: "Microsoft Learn: AI Credentials", handle: "learn.microsoft.com", url: "https://learn.microsoft.com",
+    tags: ["Applied Skills", "Copilot", "Microsoft 365"],
+    meta: { Platform: "Microsoft Learn", Length: "Varies by credential", Certificate: "Microsoft Applied Skills — free" },
+    desc: "The AI Credentials Challenge earns you free Microsoft Applied Skills credentials — the right path for anyone in Microsoft 365 who wants to actually use Copilot properly." },
+];
+
+const ACCENTS = {
+  tiktok: ["#22d3ee", "#67e8f9"],
+  linkedin: ["#a78bfa", "#c4b5fd"],
+  podcast: ["#f472b6", "#f9a8d4"],
+  newsletter: ["#a3e635", "#bef264"],
+  training: ["#fbbf24", "#fcd34d"],
+};
+const BADGES = {
+  tiktok: ["b-tiktok", "TikTok"],
+  linkedin: ["b-linkedin", "LinkedIn"],
+  podcast: ["b-podcast", "Podcast"],
+  newsletter: ["b-newsletter", "Newsletter"],
+  training: ["b-training", "Course"],
+};
+const LINK_LABEL = {
+  tiktok: "Watch on TikTok",
+  linkedin: "Find on LinkedIn",
+  podcast: "Listen now",
+  newsletter: "Read & subscribe",
+  training: "Start learning",
+};
+
+function initials(name) {
+  const clean = name.replace(/[^a-zA-Z\s]/g, " ").trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (!parts.length) return "AI";
+  return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+}
+
+function render() {
+  const grids = {
+    tiktok: document.getElementById("grid-tiktok"),
+    linkedin: document.getElementById("grid-linkedin"),
+    podcast: document.getElementById("grid-podcasts"),
+    newsletter: document.getElementById("grid-newsletters"),
+    training: document.getElementById("grid-training"),
+  };
+  DATA.forEach((item, i) => {
+    const [c1, c2] = ACCENTS[item.cat];
+    const [badgeClass, badgeLabel] = BADGES[item.cat];
+    const card = document.createElement("article");
+    card.className = "card";
+    card.dataset.cat = item.cat;
+    card.dataset.search = (item.name + " " + item.handle + " " + item.desc + " " + item.tags.join(" ")).toLowerCase();
+    card.style.setProperty("--accent", `linear-gradient(90deg, ${c1}, ${c2})`);
+    let metaHtml = "";
+    if (item.meta) {
+      metaHtml = `<dl class="training-meta">` +
+        Object.entries(item.meta).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("") +
+        `</dl>`;
+    }
+    card.innerHTML = `
+      <div class="card-top">
+        <div style="display:flex; gap:12px; align-items:center; min-width:0;">
+          <div class="avatar" style="background: linear-gradient(135deg, ${c1}, ${c2});">${initials(item.name)}</div>
+          <div class="card-title-wrap">
+            <h3>${item.name}</h3>
+            <span class="handle">${item.handle}</span>
+          </div>
+        </div>
+        <span class="plat-badge ${badgeClass}">${badgeLabel}</span>
+      </div>
+      <p>${item.desc}</p>
+      ${metaHtml}
+      <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      <a class="card-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${LINK_LABEL[item.cat]} <span class="arrow">→</span></a>
+    `;
+    grids[item.cat].appendChild(card);
+  });
+}
+
+let activeFilter = "all";
+function applyFilters() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll(".card").forEach(card => {
+    const matchCat = activeFilter === "all" || card.dataset.cat === activeFilter;
+    const matchText = !q || card.dataset.search.includes(q);
+    const show = matchCat && matchText;
+    card.classList.toggle("hidden", !show);
+    if (show) visible++;
+  });
+  document.querySelectorAll("section").forEach(sec => {
+    const anyVisible = sec.querySelector(".card:not(.hidden)");
+    sec.classList.toggle("hidden", !anyVisible);
+  });
+  document.getElementById("empty").style.display = visible === 0 ? "block" : "none";
+}
+
+document.getElementById("search").addEventListener("input", applyFilters);
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeFilter = btn.dataset.filter;
+  applyFilters();
+});
+
+render();
+
+// keep hero stats honest if the list changes
+const counts = DATA.reduce((acc, d) => (acc[d.cat] = (acc[d.cat] || 0) + 1, acc), {});
+document.getElementById("stat-creators").textContent = counts.tiktok || 0;
+document.getElementById("stat-linkedin").textContent = counts.linkedin || 0;
+document.getElementById("stat-audio").textContent = counts.podcast || 0;
+document.getElementById("stat-reads").textContent = counts.newsletter || 0;
+document.getElementById("stat-training").textContent = counts.training || 0;
+</script>
+</body>
+</html>
